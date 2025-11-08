@@ -1,0 +1,620 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paritosh Kumar | Forensic Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030712;
+            --surface: rgba(7, 12, 24, 0.8);
+            --card: rgba(15, 23, 42, 0.65);
+            --border: rgba(255, 255, 255, 0.08);
+            --primary: #60a5fa;
+            --primary-strong: #2563eb;
+            --accent: #f97316;
+            --muted: #94a3b8;
+            --text: #f1f5f9;
+            font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, rgba(37, 99, 235, 0.35), transparent 45%),
+                        radial-gradient(circle at 70% 20%, rgba(249, 115, 22, 0.25), transparent 50%),
+                        var(--bg);
+            color: var(--text);
+            font-family: var(--font, "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif);
+            padding: 48px 18px 80px;
+        }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='%23fff' fill-opacity='0.4'%3E%3Ccircle cx='12' cy='8' r='1'/%3E%3Ccircle cx='200' cy='200' r='1'/%3E%3Ccircle cx='370' cy='90' r='1'/%3E%3Ccircle cx='90' cy='300' r='1'/%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        .page {
+            width: min(1200px, 100%);
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 24px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            margin-bottom: 32px;
+        }
+
+        nav .brand {
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        nav .links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        nav .cta {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: var(--primary-strong);
+            color: #fff;
+        }
+
+        header.hero {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            padding: 48px;
+            border-radius: 32px;
+            border: 1px solid var(--border);
+            background: linear-gradient(120deg, rgba(96, 165, 250, 0.25), rgba(15, 23, 42, 0.8));
+            backdrop-filter: blur(24px);
+        }
+
+        .hero-text h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2.4rem, 6vw, 3.6rem);
+        }
+
+        .hero-text p {
+            color: var(--muted);
+            margin: 0 0 18px;
+            font-size: 1.1rem;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .tag {
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-actions a {
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 14px;
+            padding: 14px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            transition: transform 200ms ease;
+        }
+
+        .hero-actions a.primary {
+            background: var(--primary-strong);
+            border-color: transparent;
+        }
+
+        .hero-actions a:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-highlight {
+            padding: 24px;
+            border-radius: 24px;
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+
+        .hero-highlight h3 {
+            margin: 0 0 6px;
+            font-size: 1.1rem;
+        }
+
+        .hero-highlight p {
+            margin: 0 0 16px;
+            color: var(--muted);
+        }
+
+        .hero-highlight ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .hero-highlight li {
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        main {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        section {
+            padding: 32px 40px;
+            border-radius: 28px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+        }
+
+        section h2 {
+            margin: 0 0 16px;
+            font-size: 1.6rem;
+        }
+
+        .section-intro {
+            color: var(--muted);
+            margin-bottom: 24px;
+            max-width: 760px;
+        }
+
+        .flex-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .experience {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .experience-card {
+            padding: 24px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: linear-gradient(140deg, rgba(37, 99, 235, 0.15), rgba(15, 23, 42, 0.6));
+        }
+
+        .experience-card h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .experience-card span {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .experience-card ul {
+            margin: 14px 0 0;
+            padding-left: 18px;
+            color: var(--muted);
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.85rem;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 24px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .project-card h3 {
+            margin: 0;
+        }
+
+        .project-card span {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .project-card ul {
+            margin: 12px 0 0;
+            padding-left: 18px;
+            color: var(--muted);
+        }
+
+        .project-card a {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .contact-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .personal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .personal-card strong {
+            display: block;
+            color: var(--muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .declaration {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 18px;
+            margin-top: 18px;
+            color: var(--muted);
+        }
+
+        footer {
+            margin-top: 32px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        @media (max-width: 720px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                border-radius: 24px;
+            }
+
+            header.hero {
+                padding: 32px;
+            }
+
+            section {
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="page">
+        <nav>
+            <div class="brand">PARITOSH · PORTFOLIO</div>
+            <div class="links">
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#stack">Stack</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a class="cta" href="mailto:paritosh632@gmail.com">Available for Roles</a>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-text">
+                <p class="tag">Full Stack Developer</p>
+                <h1>Paritosh Kumar</h1>
+                <p>I am a full stack developer fluent in .NET, Java, Python, and modern JavaScript (React, Node.js) who builds calm, modern web and data experiences for forensic teams—turning CDR/IPDR, Cell ID, and TDR signals into timelines people can trust.</p>
+                <div class="hero-tags">
+                    <span class="tag">Software Developer @ 4N6 Care Technologies</span>
+                    <span class="tag">Java · Python · JavaScript · SQL</span>
+                    <span class="tag">C# · .NET · Visual Studio · Telerik UI</span>
+                    <span class="tag">AI-driven data storytelling</span>
+                </div>
+                <div class="hero-actions">
+                    <a class="primary" href="tel:+919430065750">Call +91 9430065750</a>
+                    <a href="https://www.linkedin.com/in/paritosh-kumar-4857361b2" target="_blank" rel="noreferrer">LinkedIn</a>
+                    <a href="https://github.com/paritoshk632" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+            </div>
+            <div class="hero-highlight">
+                <h3>What I am building now</h3>
+                <p>Full-stack forensic intelligence platform in active development at 4N6 Care Technologies.</p>
+                <ul>
+                    <li>Ingests telecom datasets (CDR, IPDR, Cell ID, TDR) securely.</li>
+                    <li>Runs analysis to surface movement timelines, tower overlaps, and link insights.</li>
+                    <li>Generates investigator-ready visual and narrative reports with AI-assisted insights.</li>
+                </ul>
+            </div>
+        </header>
+
+        <main>
+            <section id="experience">
+                <h2>Experience</h2>
+                <p class="section-intro">Shaping investigative dashboards while sharpening testing, design, and collaboration skills.</p>
+                <div class="experience">
+                    <article class="experience-card">
+                        <h3>4N6 Care Technologies Pvt Ltd</h3>
+                        <span>Software Developer · May 2024 – Present</span>
+                        <ul>
+                            <li>Architecting a forensic software suite that analyzes CDR/IPDR/TDR datasets to reveal suspect journeys, contact networks, and anomaly trails.</li>
+                            <li>Designing an intuitive React UI that lets investigators filter millions of records, map Cell IDs, and export narrative-ready PDFs.</li>
+                            <li>Implementing Node.js + Express services for secure data pipelines, validation, and report orchestration.</li>
+                            <li>Prototyping C#/.NET services in Visual Studio with Telerik UI components backed by Microsoft SQL Server for specialised investigator workflows.</li>
+                            <li>Applying AI pattern-spotting techniques so analysts surface anomalies and correlations faster.</li>
+                        </ul>
+                    </article>
+                    <article class="experience-card">
+                        <h3>J SPIDERS</h3>
+                        <span>Java Full Stack Development · Oct 2024 – Ongoing</span>
+                        <ul>
+                            <li>Diving deep into manual testing, Selenium, API testing, and AI-driven validation flows.</li>
+                            <li>Scaling backend fundamentals across Java, SQL, and enterprise design patterns.</li>
+                        </ul>
+                    </article>
+                    <article class="experience-card">
+                        <h3>Coursedeck</h3>
+                        <span>Graphic Design Intern · Nov 2023 – Feb 2024</span>
+                        <ul>
+                            <li>Translated briefs into posters, brochures, and decks using Photoshop, Illustrator, and Canva.</li>
+                            <li>Partnered with content teams to align layouts with storytelling goals.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2>Product Work & Projects</h2>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <h3>Realtime Chat Intelligence</h3>
+                        <span>Node.js · Express.js · Socket.IO</span>
+                        <ul>
+                            <li>Built multi-room chat with real-time presence, connection status, and CSV/MongoDB capture.</li>
+                            <li>Supports evidence playback and quick triage in investigative contexts.</li>
+                        </ul>
+                    </article>
+                    <article class="project-card">
+                        <h3>Database Management System Interface</h3>
+                        <span>MySQL · PHP</span>
+                        <ul>
+                            <li>Entertainment-focused DB with fast category queries, search, triggers, and stored procedures.</li>
+                            <li>Protected referential integrity across multiple tables and rating workflows.</li>
+                        </ul>
+                    </article>
+                    <article class="project-card">
+                        <h3>Digi-Complains Platform</h3>
+                        <span>React · Bootstrap · PHP · Java · Firebase</span>
+                        <ul>
+                            <li>Digitized complaint intake, routing, and quality checks for organizations.</li>
+                            <li>Covered risk assessment, regulatory notes, and continuous improvement loops.</li>
+                        </ul>
+                    </article>
+                    <article class="project-card">
+                        <h3>Coolify · Orama · Pari</h3>
+                        <span>GitHub Experiments</span>
+                        <p>Exploring self-hosted deployments, typo-tolerant search, and starter kits for rapid delivery.</p>
+                        <a href="https://github.com/paritoshk632" target="_blank" rel="noreferrer">github.com/paritoshk632 →</a>
+                    </article>
+                </div>
+            </section>
+
+            <section id="stack">
+                <h2>Skills & Tooling</h2>
+                <div class="flex-grid">
+                    <article class="card">
+                        <h3>Languages</h3>
+                        <p>Java (Core/Advanced), Python, C#, .NET, JavaScript, PHP, HTML, CSS</p>
+                    </article>
+                    <article class="card">
+                        <h3>Data</h3>
+                        <p>Microsoft SQL Server, MySQL, SQL, MongoDB basics, Power BI, Excel</p>
+                    </article>
+                    <article class="card">
+                        <h3>Frameworks & Tools</h3>
+                        <p>React, Node.js, Express, Visual Studio, Telerik UI, Bootstrap, Socket.IO, Firebase, Git, Jupyter</p>
+                    </article>
+                    <article class="card">
+                        <h3>Testing & QA</h3>
+                        <p>Manual testing, Selenium, API testing, AI-assisted test design</p>
+                    </article>
+                    <article class="card">
+                        <h3>Design & Communication</h3>
+                        <p>Adobe Photoshop, Illustrator, Canva, storytelling decks</p>
+                    </article>
+                    <article class="card">
+                        <h3>AI & Intelligence</h3>
+                        <p>Good knowledge of AI copilots, prompt engineering, and predictive tagging for telecom datasets.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Soft Skills</h3>
+                        <p>Client relationship management, mentoring, calm communication</p>
+                    </article>
+                </div>
+                <div class="chips" style="margin-top:24px;">
+                    <span class="chip">Data Structure & Algorithms – Internshala</span>
+                    <span class="chip">Core Java – Internshala</span>
+                    <span class="chip">SQL Programming – J Spiders</span>
+                    <span class="chip">Programming Foundations – J Spiders</span>
+                </div>
+            </section>
+
+            <section id="education">
+                <h2>Education</h2>
+                <div class="experience">
+                    <article class="experience-card">
+                        <h3>ACS College of Engineering</h3>
+                        <span>B.E. Computer Science · VTU · 2020 – 2024 · 7 SGPA</span>
+                        <ul>
+                            <li>Focused on analytics, statistics, and programming fundamentals.</li>
+                            <li>Balanced academic deliverables with internships and freelance projects.</li>
+                        </ul>
+                    </article>
+                    <article class="experience-card">
+                        <h3>City College Bhagalpur</h3>
+                        <span>12th Board · CBSE · 2019</span>
+                        <ul>
+                            <li>Science stream with emphasis on mathematics and logical reasoning.</li>
+                        </ul>
+                    </article>
+                    <article class="experience-card">
+                        <h3>Mount Assasi School</h3>
+                        <span>10th Board · ICSE · 2016</span>
+                        <ul>
+                            <li>Developed early interest in structured analysis and programming.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Personal</h2>
+                <div class="personal-grid">
+                    <article class="personal-card card">
+                        <strong>Location</strong>
+                        <p>Bhagalpur, Bihar · Open to relocate</p>
+                    </article>
+                    <article class="personal-card card">
+                        <strong>Date of Birth</strong>
+                        <p>08 December 1999</p>
+                    </article>
+                    <article class="personal-card card">
+                        <strong>Nationality</strong>
+                        <p>Indian</p>
+                    </article>
+                    <article class="personal-card card">
+                        <strong>Languages</strong>
+                        <p>English, Hindi</p>
+                    </article>
+                    <article class="personal-card card">
+                        <strong>Hobbies</strong>
+                        <p>Teaching, mentoring peers, sharing knowledge</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="contact">
+                <h2>Connect</h2>
+                <p class="section-intro">Let’s create investigative software, dashboards, or data-driven stories together.</p>
+                <div class="contact-grid">
+                    <article class="card contact-card">
+                        <h3>Phone</h3>
+                        <p>Call for quick coordination or interview slots.</p>
+                        <a href="tel:+919430065750">+91 9430065750</a>
+                    </article>
+                    <article class="card contact-card">
+                        <h3>Email</h3>
+                        <p>Share opportunities, briefs, or mentorship invites.</p>
+                        <a href="mailto:paritosh632@gmail.com">paritosh632@gmail.com</a>
+                    </article>
+                    <article class="card contact-card">
+                        <h3>LinkedIn</h3>
+                        <p>Collaborations, speaking opportunities, hiring.</p>
+                        <a href="https://www.linkedin.com/in/paritosh-kumar-4857361b2" target="_blank" rel="noreferrer">linkedin.com/in/paritosh-kumar-4857361b2</a>
+                    </article>
+                    <article class="card contact-card">
+                        <h3>GitHub</h3>
+                        <p>Explore repos, forks, and experiments.</p>
+                        <a href="https://github.com/paritoshk632" target="_blank" rel="noreferrer">github.com/paritoshk632</a>
+                    </article>
+                </div>
+                <div class="declaration">
+                    <p>I hereby declare that the provided information is true to the best of my knowledge and conscience.</p>
+                    <p><strong>Date:</strong> 24 February 2025 · <strong>Place:</strong> Bhagalpur · <strong>Paritosh Kumar</strong></p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            Designed with optimism · Last updated 2024
+        </footer>
+    </div>
+</body>
+</html>
